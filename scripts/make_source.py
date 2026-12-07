@@ -32,7 +32,7 @@ SOURCE_INFO = {
     "name": "aimercat 应用源",
     "author": "aimercat",
     "homepage": "https://github.com/aimercat1994/FnDepot",
-    "description": "个人开发的飞牛 fnOS 应用，当前收录：无损剪辑。",
+    "description": "个人开发的飞牛 fnOS 应用，当前收录：无损剪辑、Ghost 下载器。",
 }
 
 # 应用级元数据；版本、简介、changelog 由 fpk 的 manifest 提供
@@ -52,6 +52,25 @@ APPS = {
         "distributor": "aimercat",
         "distributor_url": "https://github.com/aimercat1994",
         "is_docker": False,
+    },
+    "ghost-downloader": {
+        "categories": ["系统工具"],
+        "icon_url": "./ghost-downloader/ICON.PNG",
+        "preview_urls": [
+            "./ghost-downloader/Preview/1.png",
+            "./ghost-downloader/Preview/2.png",
+            "./ghost-downloader/Preview/3.png",
+        ],
+        "readme_url": "./ghost-downloader/README.md",
+        "bug_report_url": "https://github.com/aimercat1994/ghost-downloader-fnos/issues",
+        "maintainer": "aimercat",
+        "maintainer_url": "https://github.com/aimercat1994",
+        "distributor": "aimercat",
+        "distributor_url": "https://github.com/aimercat1994",
+        "is_docker": False,
+        # 安装包放在 GitHub Release（60 MB），不进 git 仓库
+        "package_base_url": "https://github.com/aimercat1994/ghost-downloader-fnos/releases/download",
+        "tag_prefix": "v",
     },
 }
 
@@ -107,11 +126,17 @@ def main():
         raise SystemExit("platform 只能是 all / x86 / arm，当前 %s" % plat)
 
     # 1. 归档安装包
-    dest_dir = os.path.join(ROOT, appname, "fpk")
-    os.makedirs(dest_dir, exist_ok=True)
-    dest = os.path.join(dest_dir, "%s_v%s.fpk" % (appname, version))
-    if os.path.abspath(fpksrc) != os.path.abspath(dest):
-        shutil.copy2(fpksrc, dest)
+    #    大包（如 60 MB 的 Ghost 下载器）不走 git，download_url 直接指向 GitHub Release
+    hosted = meta.get("package_base_url")
+    if hosted:
+        src = os.path.abspath(fpksrc)
+        dest = src          # 不复制，直接读原包算哈希
+    else:
+        dest_dir = os.path.join(ROOT, appname, "fpk")
+        os.makedirs(dest_dir, exist_ok=True)
+        dest = os.path.join(dest_dir, "%s_v%s.fpk" % (appname, version))
+        if os.path.abspath(fpksrc) != os.path.abspath(dest):
+            shutil.copy2(fpksrc, dest)
 
     # 2. 哈希与大小
     h = hashlib.sha256()
@@ -152,8 +177,13 @@ def main():
     old = releases.get(version, {})
     old_pkg = (old.get("packages") or {}).get("all") or {}
     branch = "all" if plat == "all" else plat
+    if hosted:
+        url = "%s/%s%s/%s_v%s.fpk" % (hosted, meta.get("tag_prefix", "v"),
+                                     version, appname, version)
+    else:
+        url = "./%s/fpk/%s_v%s.fpk" % (appname, appname, version)
     package = {
-        "download_url": "./%s/fpk/%s_v%s.fpk" % (appname, appname, version),
+        "download_url": url,
         "sha256": h.hexdigest(),
         "size": size,
     }

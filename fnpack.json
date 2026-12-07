@@ -4,7 +4,7 @@
     "name": "aimercat 应用源",
     "author": "aimercat",
     "homepage": "https://github.com/aimercat1994/FnDepot",
-    "description": "个人开发的飞牛 fnOS 应用，当前收录：无损剪辑。"
+    "description": "个人开发的飞牛 fnOS 应用，当前收录：无损剪辑、Ghost 下载器。"
   },
   "apps": {
     "videocut": {
@@ -54,6 +54,46 @@
               "download_url": "./videocut/fpk/videocut_v1.2.4.fpk",
               "sha256": "1b72202b84bd5a0ca385c5557b0c51678d7137538ecdf7f207d109cf56250a59",
               "size": 188640
+            }
+          }
+        }
+      }
+    },
+    "ghost-downloader": {
+      "display_name": "Ghost 下载器",
+      "desc": "把 Ghost Downloader 封装成飞牛应用：无头常驻下载 + 网页控制台 + 按需 noVNC 桌面界面。支持 HTTP/HTTPS、磁力/BT、FTP、m3u8、YouTube、B站，走统一网关访问不占端口。",
+      "platform": [
+        "x86"
+      ],
+      "categories": [
+        "系统工具"
+      ],
+      "icon_url": "./ghost-downloader/ICON.PNG",
+      "preview_urls": [
+        "./ghost-downloader/Preview/1.png",
+        "./ghost-downloader/Preview/2.png",
+        "./ghost-downloader/Preview/3.png"
+      ],
+      "readme_url": "./ghost-downloader/README.md",
+      "bug_report_url": "https://github.com/aimercat1994/ghost-downloader-fnos/issues",
+      "maintainer": "aimercat",
+      "maintainer_url": "https://github.com/aimercat1994",
+      "distributor": "aimercat",
+      "distributor_url": "https://github.com/aimercat1994",
+      "run_as": "package",
+      "install_type": "",
+      "is_docker": false,
+      "service_port": "",
+      "releases": {
+        "1.6.1": {
+          "changelog": "首个版本。无头常驻 Ghost Downloader 4.6.5；网页控制台支持加任务、进度、暂停/继续、勾选批量删除、三档筛选、深浅色主题；设置面板可改下载目录/并发/分片/限速/同名策略；控制台内可自更新底层运行时并自动回滚；右下角悬浮钮一键进入原生桌面界面，分辨率跟随窗口自适应，闲置自动回收；只允许写入已授权目录。",
+          "updated_at": "2026-12-07T17:30:00+08:00",
+          "os_min_version": "1.1.3100",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/aimercat1994/ghost-downloader-fnos/releases/download/v1.6.1/ghost-downloader.fpk",
+              "sha256": "a6dab758ab98e3033b6446b29fbdf74254edf91ac3ab4f55c120164e19c9ea29",
+              "size": 63156815
             }
           }
         }
