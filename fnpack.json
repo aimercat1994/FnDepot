@@ -96,6 +96,18 @@
               "size": 63156815
             }
           }
+        },
+        "1.6.2": {
+          "changelog": "按代码审查报告加固：WebSocket 帧长度上限 1MB 并校验掩码；新增同源校验，跨站 POST 与 WS 返回 403；运行时更新加 sha256 校验并拒绝非法 tar 路径成员；update-gd.sh 默认改为热替换，不再卸载重装丢授权；设置保存失败仍会拉起引擎；先停引擎再写窗口几何；删除确认框默认聚焦取消；刷新单飞 + 超时；桌面页接口错误不再误判为未启动。",
+          "updated_at": "2026-12-08T17:15:00+08:00",
+          "os_min_version": "1.1.3100",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/aimercat1994/ghost-downloader-fnos/releases/download/v1.6.2/ghost-downloader.fpk",
+              "sha256": "5850856855fb10ea28f88e9bb9c8afff98210bf8acf338228b08d684af548399",
+              "size": 63174874
+            }
+          }
         }
       }
     }

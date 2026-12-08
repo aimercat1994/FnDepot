@@ -31,7 +31,7 @@ https://raw.githubusercontent.com/aimercat1994/FnDepot/main/fnpack.json
 | 应用 | 版本 | 分类 | 说明 |
 | --- | --- | --- | --- |
 | 无损剪辑（`videocut`） | 1.2.4 | 影音娱乐 | 视频无损切割与合并：文件管理器「打开方式」直接打开、按关键帧取区间、多段无损合并，全程流复制不重新编码 |
-| Ghost 下载器（`ghost-downloader`） | 1.6.1 | 系统工具 | 把 Ghost Downloader 封装成飞牛应用：无头常驻下载 + 网页控制台 + 按需 noVNC 桌面界面，支持 HTTP/BT/磁力/m3u8/YouTube/B站 |
+| Ghost 下载器（`ghost-downloader`） | 1.6.2 | 系统工具 | 把 Ghost Downloader 封装成飞牛应用：无头常驻下载 + 网页控制台 + 按需 noVNC 桌面界面，支持 HTTP/BT/磁力/m3u8/YouTube/B站 |
 
 每位应用的详细说明见各自目录下的 `README.md`。源码：[fnos-videocut](https://github.com/aimercat1994/fnos-videocut)、[ghost-downloader-fnos](https://github.com/aimercat1994/ghost-downloader-fnos)。
 
