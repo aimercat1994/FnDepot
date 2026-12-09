@@ -6,7 +6,7 @@
 
 ## 功能
 
-- **下载**：HTTP/HTTPS、磁力/BT、FTP、m3u8、YouTube、B站，引擎为 Ghost Downloader v4.6.5
+- **下载**：HTTP/HTTPS、磁力/BT、FTP、m3u8、YouTube、B站，引擎为 Ghost Downloader v4.6.6
 - **网页控制台**：加任务、进度、暂停/继续、勾选批量删除、全部/下载中/已完成三档筛选、深浅色主题、引擎日志
 - **设置**：默认下载目录、同时下载数、单任务分片数、限速、同名文件策略、保留修改时间、证书校验、刷新间隔
 - **底层更新**：控制台里检查并原地替换 Ghost Downloader 运行时，失败自动回滚

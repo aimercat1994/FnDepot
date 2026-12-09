@@ -108,6 +108,18 @@
               "size": 63174874
             }
           }
+        },
+        "1.6.4": {
+          "changelog": "修复 1.6.2 引入的同源校验在飞牛网关上误伤自身：网关转发时剥掉 Sec-Fetch-* 并改写 Host，导致加任务 / 存设置 / 检查更新 / 开始更新全部返回 403「跨站请求被拒绝」。现在只按浏览器明确给出的 Sec-Fetch-Site 判断（cross-site 才拒绝），其余交给网关鉴权与 JSON 预检兜底。同时把安装包内置运行时升到 Ghost Downloader 4.6.6 —— 1.6.2 的 payload 仍是 4.6.5，重装会把引擎降回 4.6.5，磁力/BT 特性包因要求 ≥4.6.6 被跳过；并修复 --pack 补丁号不递增。",
+          "updated_at": "2026-12-09T12:35:00+08:00",
+          "os_min_version": "1.1.3100",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/aimercat1994/ghost-downloader-fnos/releases/download/v1.6.4/ghost-downloader.fpk",
+              "sha256": "fe432b54c8a6ef0ee446c835165f1b77b532a589a8899da3283c764deb4d1426",
+              "size": 63253082
+            }
+          }
         }
       }
     }
